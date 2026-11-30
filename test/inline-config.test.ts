@@ -98,7 +98,7 @@ describe("inline Pi configuration", () => {
     await write(
       join(cwd, ".pi", "settings.json"),
       JSON.stringify({
-        "pi-currency-cost": {
+        "currency-cost": {
           currencies: { EUR: { usdRate: 9 } },
           exchangeRateSource: "frankfurter",
         },
@@ -107,7 +107,7 @@ describe("inline Pi configuration", () => {
     await write(
       join(agentDir, "settings.json"),
       JSON.stringify({
-        "pi-currency-cost": {
+        "currency-cost": {
           currencies: {
             " cny ": { usdRate: 0.16, updatedAt: 42 },
             EUR: { usdRate: -1 },
@@ -131,7 +131,7 @@ describe("inline Pi configuration", () => {
     await write(
       join(agentDir, "settings.json"),
       JSON.stringify({
-        "pi-currency-cost": { exchangeRateSource: { type: "boc" } },
+        "currency-cost": { exchangeRateSource: { type: "boc" } },
       }),
     );
     const { config, warnings } = await loadConfig(agentDir, cwd);
@@ -139,11 +139,27 @@ describe("inline Pi configuration", () => {
     expect(warnings).toEqual([]);
   });
 
-  it("ignores the former inline rate source key", async () => {
+  it("ignores the former settings namespace", async () => {
     await write(
       join(agentDir, "settings.json"),
       JSON.stringify({
         "pi-currency-cost": {
+          currencies: { CNY: { usdRate: 0.16 } },
+          exchangeRateSource: "boc",
+        },
+      }),
+    );
+    const { config, warnings } = await loadConfig(agentDir, cwd);
+    expect(config.currencies).toEqual({});
+    expect(config.rateSource.type).toBe("frankfurter");
+    expect(warnings).toEqual([]);
+  });
+
+  it("ignores the former inline rate source key", async () => {
+    await write(
+      join(agentDir, "settings.json"),
+      JSON.stringify({
+        "currency-cost": {
           currencyExchangeRateSource: { type: "boc", timeoutMs: 1 },
         },
       }),
@@ -154,12 +170,12 @@ describe("inline Pi configuration", () => {
     expect(warnings).toEqual([]);
   });
 
-  it("ignores the old models.json namespace while still reading model currencies", async () => {
+  it("ignores the settings namespace in models.json while still reading model currencies", async () => {
     await write(
       join(agentDir, "models.json"),
       JSON.stringify({
         providers: { gateway: { currency: "CNY" } },
-        "pi-currency-cost": {
+        "currency-cost": {
           currencies: { CNY: { usdRate: 0.16 } },
           exchangeRateSource: "boc",
         },
@@ -167,7 +183,7 @@ describe("inline Pi configuration", () => {
     );
     await write(
       join(cwd, ".pi", "settings.json"),
-      '{"pi-currency-cost":{"currencies":{"EUR":{"usdRate":1.2}}}}',
+      '{"currency-cost":{"currencies":{"EUR":{"usdRate":1.2}}}}',
     );
     const { config, warnings } = await loadConfig(agentDir, cwd);
     expect(config.currencies).toEqual({});

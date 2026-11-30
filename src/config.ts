@@ -1,13 +1,12 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { EXTENSION_ID } from "./config-paths";
 import {
   getModelsConfigPath,
   isPositiveFinite,
   isRecord,
   readModelsConfig,
 } from "./models-config";
-import { readSettingsConfig } from "./settings-config";
+import { readSettingsConfig, SETTINGS_KEY } from "./settings-config";
 
 /**
  * One currency entry. `usdRate` is the sole conversion rate (USD per one
@@ -462,7 +461,7 @@ export async function loadConfigWithSources(agentDir: string, cwd: string) {
     }),
     readSettingsConfig(agentDir).catch(() => {
       inlineWarnings.push(
-        "Could not read a valid settings.json; ignoring pi-currency-cost settings",
+        `Could not read a valid settings.json; ignoring ${SETTINGS_KEY} settings`,
       );
       return undefined;
     }),
@@ -473,7 +472,7 @@ export async function loadConfigWithSources(agentDir: string, cwd: string) {
     global.config,
   );
   const inlineRateKeys = new Map<string, string>();
-  const settings = settingsRaw?.[EXTENSION_ID];
+  const settings = settingsRaw?.[SETTINGS_KEY];
 
   if (isRecord(settings)) {
     if (isRecord(settings.currencies)) {
@@ -528,7 +527,7 @@ export async function loadConfigWithSources(agentDir: string, cwd: string) {
     }
   } else if (settings !== undefined) {
     inlineWarnings.push(
-      "settings.json: pi-currency-cost must be an object; ignoring",
+      `settings.json: ${SETTINGS_KEY} must be an object; ignoring`,
     );
   }
 

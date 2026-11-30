@@ -14,9 +14,8 @@ import {
 import { dirname, join } from "node:path";
 import { applyEdits, modify, type Node, parseTree } from "jsonc-parser";
 import { normalizeCurrencyCode } from "./config";
-import { EXTENSION_ID } from "./config-paths";
 import { isPositiveFinite, isRecord } from "./models-config";
-import { parseSettingsConfig } from "./settings-config";
+import { parseSettingsConfig, SETTINGS_KEY } from "./settings-config";
 
 /**
  * Read a raw config JSON file. Returns undefined when the file does not
@@ -128,7 +127,7 @@ export async function updateInlineRate(
       if (!info.isFile()) throw new Error();
       const text = await readFile(target, "utf8");
       const raw = parseSettingsConfig(text);
-      const settings = raw[EXTENSION_ID];
+      const settings = raw[SETTINGS_KEY];
       const currencies = isRecord(settings) ? settings.currencies : undefined;
       if (!isRecord(currencies)) throw new Error();
       const effective = Object.entries(currencies).findLast(
@@ -143,7 +142,7 @@ export async function updateInlineRate(
       const source = text.slice(bomLength);
       const tree = parseTree(source);
       const entry = propertyValue(
-        propertyValue(propertyValue(tree, EXTENSION_ID), "currencies"),
+        propertyValue(propertyValue(tree, SETTINGS_KEY), "currencies"),
         key,
       );
       const rate = propertyValue(entry, "usdRate");

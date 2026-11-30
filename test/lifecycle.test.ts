@@ -415,8 +415,8 @@ describe("extension lifecycle (no paid model requests)", () => {
     const models = '{"providers":{"gateway":{"currency":"CNY"}}}';
     const original = `{
   "theme": "dark", "packages": ["npm:example"],
-  "pi-currency-cost": { "currencies": { " cny ": { "usdRate": 0.10 } } },
-  "pi-currency-cost": {
+  "currency-cost": { "currencies": { " cny ": { "usdRate": 0.10 } } },
+  "currency-cost": {
     "currencies": {
       "CNY": { "usdRate": 0.11 },
       " cny ": { "usdRate": 0.12, "usdRate": 0.14, "extra": true },
@@ -474,7 +474,8 @@ describe("extension lifecycle (no paid model requests)", () => {
       for (const replacement of [
         undefined,
         '{ "apiKey": secret-value }',
-        '{"pi-currency-cost":{"currencies":{"cny":{"usdRate":0.12}}}}',
+        '{"currency-cost":{"currencies":{"cny":{"usdRate":0.12}}}}',
+        '{"pi-currency-cost":{"currencies":{" cny ":{"usdRate":0.14}}}}',
       ]) {
         if (replacement === undefined) await rm(path);
         else await writeFile(path, replacement);

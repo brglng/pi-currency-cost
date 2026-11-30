@@ -17,14 +17,14 @@ pi install npm:@brglng/pi-currency-cost
 
 ### Rates in Pi's settings.json
 
-Add the `pi-currency-cost` namespace to Pi's global `<agentDir>/settings.json`
+Add the `currency-cost` namespace to Pi's global `<agentDir>/settings.json`
 (default: `~/.pi/agent/settings.json`). Use strict JSON (no comments or
 trailing commas). The extension ignores this namespace in project settings
 and in `models.json`.
 
 ```json
 {
-  "pi-currency-cost": {
+  "currency-cost": {
     "currencies": {
       "CNY": { "usdRate": 0.147 }
     },
@@ -35,6 +35,9 @@ and in `models.json`.
 
 Valid rates and rate-source settings here take precedence over the merged
 legacy configuration.
+
+If your `settings.json` uses `pi-currency-cost`, rename it to `currency-cost`.
+The old namespace is ignored.
 
 Upgrading from 0.2.0: rename `currencyExchangeRateSource` to
 `exchangeRateSource` in `settings.json`. The old key is ignored.

@@ -16,13 +16,13 @@ pi install npm:@brglng/pi-currency-cost
 
 ### 在 Pi 的 settings.json 中配置汇率
 
-将 `pi-currency-cost` 命名空间添加到 Pi 的全局 `<agentDir>/settings.json`
+将 `currency-cost` 命名空间添加到 Pi 的全局 `<agentDir>/settings.json`
 （默认为 `~/.pi/agent/settings.json`）。请使用严格的 JSON，不要添加注释或
 尾随逗号。扩展会忽略项目设置和 `models.json` 中的此命名空间。
 
 ```json
 {
-  "pi-currency-cost": {
+  "currency-cost": {
     "currencies": {
       "CNY": { "usdRate": 0.147 }
     },
@@ -32,6 +32,9 @@ pi install npm:@brglng/pi-currency-cost
 ```
 
 此处有效的汇率及汇率来源设置优先于合并后的旧版配置。
+
+如果 `settings.json` 中仍使用 `pi-currency-cost`，请将其改为 `currency-cost`。
+扩展会忽略旧命名空间。
 
 从 0.2.0 升级时，请在 `settings.json` 中将 `currencyExchangeRateSource`
 改为 `exchangeRateSource`。扩展会忽略旧键。

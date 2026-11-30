@@ -2,6 +2,8 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { isRecord } from "./models-config";
 
+export const SETTINGS_KEY = "currency-cost";
+
 export function getSettingsConfigPath(agentDir: string): string {
   return join(agentDir, "settings.json");
 }
